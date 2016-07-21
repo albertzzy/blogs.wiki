@@ -37,7 +37,7 @@ Object.getPrototypeOf(ColorPoint) === Point
 * super.method() super.property 此时super代表父类，super可以调用父类的实例属性和方法
 
 ### 实例的__proto__
-子类实例.__proto__.__proto__ === 父类实例.__proto__ // true
+```子类实例.__proto__.__proto__ === 父类实例.__proto__ // true```
 
 ### es6 允许继承原生构造函数
 * 可以利用此特性来创建自己的数据结构
