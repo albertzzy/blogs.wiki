@@ -62,6 +62,16 @@ class ReactCounter extends React.Component {
 ### mixin 模式
 
 
+## 异步处理
+
+### promise
+
+
+### generator
+
+
+### async
+ 
 
 
 
