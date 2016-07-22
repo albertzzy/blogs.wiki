@@ -77,7 +77,7 @@ class ReactCounter extends React.Component {
 
 
 
-### generator
+### Generator
 
 返回一个指向内部状态的指针对象（it）
 通过这个方法 ``` it.next() ``` 来执行generator 内部的```yield``` 语句，知道```return```
@@ -144,9 +144,42 @@ for (let [key, value] of jane) {
 利用Generator函数，可以在任意对象上部署iterator接口。
 
 
-### async
- 
+### async （Generator的语法糖）
+
+Generator的特点：
+1.数据交换:next方法返回值的value属性，是Generator函数向外输出数据；next方法还可以接受参数，这是向Generator函数体内输入数据。
+2.出错的代码与处理错误的代码，实现了时间和空间上的分离，即：使用指针对象的throw方法抛出的错误，可以被函数体内的try ...catch代码块捕获。
+
+与Generator的区别：
+1.内置执行器，和普通函数一样调用
+2.将``` * ``` 换成 ``` async ``` ,``` yield ``` 换成 ``` await ```
+3.返回值是Promise对象
 
 
+其中``` await ``` 是``` then ``` 命令的语法糖，async内部return的值会变成then方法调用的参数
+当函数执行的时候，一旦遇到await就会先返回，等到触发的异步操作完成，再接着执行函数体内后面的语句。
+要让多个await同时触发，可以这样写：
+写法一：
 
+``` javascript 
+let [foo, bar] = await Promise.all([getFoo(), getBar()]);
+```
+
+写法二：
+
+``` javascript
+let fooPromise = getFoo();
+let barPromise = getBar();
+let foo = await fooPromise;
+let bar = await barPromise; 
+```
+
+继发执行的写法：
+
+``` javascript 
+let foo = await getFoo();
+let bar = await getBar();
+```
+
+??注意点?? async 中一个await 执行失败会导致下一个await无法执行，所以，最好把``` await ``` 放在 ``` try...catch ``` 中。
 
