@@ -159,6 +159,7 @@ Generator的特点：
 其中``` await ``` 是``` then ``` 命令的语法糖，async内部return的值会变成then方法调用的参数
 当函数执行的时候，一旦遇到await就会先返回，等到触发的异步操作完成，再接着执行函数体内后面的语句。
 要让多个await同时触发，可以这样写：
+
 写法一：
 
 ``` javascript 
@@ -181,5 +182,36 @@ let foo = await getFoo();
 let bar = await getBar();
 ```
 
-??注意点?? async 中一个await 执行失败会导致下一个await无法执行，所以，最好把``` await ``` 放在 ``` try...catch ``` 中。
+??注意点?? 
+
+async 中一个await 后面的Promise变为Reject了会导致下一个await无法执行，所以，最好把``` await ``` 放在 ``` try...catch ``` 中。
+或者后面加个``` .catch ```
+
+```javascript
+async function f() {
+  try {
+    await Promise.reject('出错了');
+  } catch(e) {
+  }
+  return await Promise.resolve('hello world');
+}
+
+f()
+.then(v => console.log(v))
+
+```
+
+或者
+
+```javascript
+async function f() {
+  await Promise.reject('出错了')
+    .catch(e => console.log(e));
+  return await Promise.resolve('hello world');
+}
+
+```
+f()
+.then(v => console.log(v))
+
 
