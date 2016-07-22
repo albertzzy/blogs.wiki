@@ -138,8 +138,8 @@ for (let [key, value] of jane) {
 可以返回给定的值，并且终结遍历Generator函数。
 如果Generator函数内部有try...finally代码块，那么return方法会推迟到finally代码块执行完再执行。
 
-* yield* 语句
-用来在一个Generator函数里面执行另一个Generator函数。('*'表明它返回的是一个遍历器对象),即：任何数据结构只要有Iterator接口，就可以被```yield* ```遍历。
+*  ``` yield*  ``` 语句
+用来在一个Generator函数里面执行另一个Generator函数。(``` * ```表明它返回的是一个遍历器对象),即：任何数据结构只要有Iterator接口，就可以被```  yield*  ```遍历。
 如果yield语句后面的参数，是一个具有遍历器接口的对象，yield会遍历这个对象，再往下执行。
 利用Generator函数，可以在任意对象上部署iterator接口。
 
