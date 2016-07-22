@@ -147,12 +147,17 @@ for (let [key, value] of jane) {
 ### async （Generator的语法糖）
 
 Generator的特点：
+
 1.数据交换:next方法返回值的value属性，是Generator函数向外输出数据；next方法还可以接受参数，这是向Generator函数体内输入数据。
+
 2.出错的代码与处理错误的代码，实现了时间和空间上的分离，即：使用指针对象的throw方法抛出的错误，可以被函数体内的try ...catch代码块捕获。
 
 与Generator的区别：
+
 1.内置执行器，和普通函数一样调用
+
 2.将``` * ``` 换成 ``` async ``` ,``` yield ``` 换成 ``` await ```
+
 3.返回值是Promise对象
 
 
