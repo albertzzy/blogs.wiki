@@ -209,9 +209,7 @@ async function f() {
     .catch(e => console.log(e));
   return await Promise.resolve('hello world');
 }
-
-```
 f()
 .then(v => console.log(v))
 
-
+```
