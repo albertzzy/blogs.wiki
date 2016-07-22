@@ -103,7 +103,9 @@ myIterable[Symbol.iterator] = function* () {
 可以自动遍历调用Generator函数时生成的Iterator对象，且此时不再需要调用next方法
 js 普通对象没有遍历器方法，无法直接调用``` for... of ```,给他们加上遍历器方法就可以遍历这个对象了。
 有两种方法：
+
 ** 1:
+
 ``` javascript
 function* objectEntries(obj) {
   let propKeys = Reflect.ownKeys(obj);
@@ -119,6 +121,7 @@ for (let [key, value] of objectEntries(jane)) {
 ``` 
 
 ** 2:
+
 ``` javascript
 jane[Symbol.iterator] = objectEntries;
 
