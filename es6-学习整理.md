@@ -104,7 +104,7 @@ myIterable[Symbol.iterator] = function* () {
 js 普通对象没有遍历器方法，无法直接调用``` for... of ```,给他们加上遍历器方法就可以遍历这个对象了。
 有两种方法：
 
-** 1:
+方法 1:
 
 ``` javascript
 function* objectEntries(obj) {
@@ -120,7 +120,7 @@ for (let [key, value] of objectEntries(jane)) {
 }
 ``` 
 
-** 2:
+方法 2:
 
 ``` javascript
 jane[Symbol.iterator] = objectEntries;
