@@ -66,8 +66,79 @@ class ReactCounter extends React.Component {
 
 ### promise
 
+* ``` Promise.prototype.then() ```
+* ``` Promise.prototype.catch() ``` 
+* ``` Promise.all() ```
+* ``` Promise.all() ```
+* ``` Promise.resolve() // 返回一个新的Promise实例，该实例的状态为resolved ```
+* ``` Promise.reject()  //返回一个新的Promise实例，该实例的状态为rejected ```
+* ``` .done() ```
+* ``` .finally() ```
+
+
 
 ### generator
+
+返回一个指向内部状态的指针对象（it）
+通过这个方法 ``` it.next() ``` 来执行generator 内部的```yield``` 语句，知道```return```
+
+* 与Iterator接口的关系
+
+由于Generator函数就是遍历器生成函数，因此可以把Generator赋值给对象的Symbol.iterator属性，从而使得该对象具有Iterator接口。
+``` javascript
+var myIterable = {};
+myIterable[Symbol.iterator] = function* () {
+  yield 1;
+  yield 2;
+  yield 3;
+};
+
+[...myIterable] // [1, 2, 3]
+```
+
+* next方法的参数 
+改参数作为上一个 ```yield``` 语句的返回值.
+
+* for ... of 
+可以自动遍历调用Generator函数时生成的Iterator对象，且此时不再需要调用next方法
+js 普通对象没有遍历器方法，无法直接调用``` for... of ```,给他们加上遍历器方法就可以遍历这个对象了。
+有两种方法：
+** 1:
+``` javascript
+function* objectEntries(obj) {
+  let propKeys = Reflect.ownKeys(obj);
+
+  for (let propKey of propKeys) {
+    yield [propKey, obj[propKey]];
+  }
+}
+
+for (let [key, value] of objectEntries(jane)) {
+  console.log(`${key}: ${value}`);
+}
+``` 
+
+** 2:
+``` javascript
+jane[Symbol.iterator] = objectEntries;
+
+for (let [key, value] of jane) {
+  console.log(`${key}: ${value}`);
+}
+```
+
+* Generator.prototype.throw()
+用这个方法throw的错误，优先在内部捕获，然后再外部捕获。
+用trow命令的错误，只能在外部捕获。
+
+* Generator.prototype.return() 
+可以返回给定的值，并且终结遍历Generator函数。
+如果Generator函数内部有try...finally代码块，那么return方法会推迟到finally代码块执行完再执行。
+
+* yield* 语句
+用来在一个Generator函数里面执行另一个Generator函数。('*'表明它返回的是一个遍历器对象),即：任何数据结构只要有Iterator接口，就可以被```yield* ```遍历。
+如果yield语句后面的参数，是一个具有遍历器接口的对象，yield会遍历这个对象，再往下执行。
+利用Generator函数，可以在任意对象上部署iterator接口。
 
 
 ### async
