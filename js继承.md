@@ -45,6 +45,8 @@
 	alert(cat1.constructor === Animal) //true
  
 ```
+
+
 	所以下一句是有必要的。然后这边又牵涉到另一个问题
 
 
@@ -102,12 +104,18 @@
 
 
 
-	*** typeof 的可能值
-		-  undefined - 如果变量是 Undefined 类型的
-		-  boolean - 如果变量是 Boolean 类型的
-		-  number - 如果变量是 Number 类型的
-		-  string - 如果变量是 String 类型的
-		-  object - 如果变量是一种引用类型或 Null 类型的
+	-  typeof 的可能值
+
+
+		-  undefined   如果变量是 Undefined 类型的
+
+		-  boolean   如果变量是 Boolean 类型的
+
+		-  number   如果变量是 Number 类型的
+
+		-  string   如果变量是 String 类型的
+
+		-  object   如果变量是一种引用类型或 Null 类型的
 
 
 -  直接继承prototype
@@ -151,7 +159,7 @@
 　　alert(cat1.species); // 动物
 
 	```
-	
+
 
 -  拷贝继承(多继承)
 	
