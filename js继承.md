@@ -180,13 +180,13 @@
 
 	```javascript
 
-	var Chinese = {
-　　　　nation:'中国'
-　　};
+		var Chinese = {
+	　　　　nation:'中国'
+	　　};
 
-	var Doctor ={
-	　　career:'医生'
-	}
+		var Doctor ={
+		　　career:'医生'
+		};
 	
 	```
 
