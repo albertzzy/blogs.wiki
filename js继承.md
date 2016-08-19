@@ -47,7 +47,10 @@
 ```
 	所以下一句是有必要的。然后这边又牵涉到另一个问题
 
+
 	- instanceof VS constuctor VS typeof
+
+
 
 	```javascript
 
@@ -93,7 +96,11 @@
 		console.log( childA.constructor === Object); //false
 
 	```	
+
+
 	使用instanceof判断obj是否为Obj的实例时，并不是判断obj继承自Obj，而是判断obj是否继承自Obj.prototype。
+
+
 
 	*** typeof 的可能值
 		-  undefined - 如果变量是 Undefined 类型的
@@ -104,15 +111,19 @@
 
 
 -  直接继承prototype
+
 	
 	```javascript
 
 		Cat.prototype = Animal.prototype;
 　　　　Cat.prototype.constructor = Cat;
 
-	```	
+	```
+
+
 	上述代码有一个问题，就是Cat.prototype.constructor 指向Cat后，
 	Animal.prototype.constructor 也改掉了。
+
 
 	```javascript
 
@@ -121,6 +132,7 @@
 	```
 
 -  利用空对象作为中介
+
 
 	```javascript
 	
@@ -139,6 +151,7 @@
 　　alert(cat1.species); // 动物
 
 	```
+	
 
 -  拷贝继承(多继承)
 	
@@ -228,9 +241,11 @@
 
 	ES6 继承本质上还是基于原型的继承，因此存在如下两条继承链条：
 
+
 	-  子类的__proto__属性，表示构造函数的继承，总是指向父类。
 
 	-  子类prototype属性的__proto__属性，表示方法的继承，总是指向父类的prototype属性。
+
 
 	```javascript
 
@@ -260,7 +275,7 @@
 
 -  [Javascript 面向对象编程（三）：非构造函数的继承](http://www.ruanyifeng.com/blog/2010/05/object-oriented_javascript_inheritance_continued.html)
 
-_  [Object.create](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/create)
+-  [Object.create](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/create)
 
 -  [原型继承](http://www.liaoxuefeng.com/wiki/001434446689867b27157e896e74d51a89c25cc8b43bdb3000/0014344997013405abfb7f0e1904a04ba6898a384b1e925000)
 
