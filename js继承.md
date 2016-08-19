@@ -53,49 +53,51 @@
 	** instanceof VS constuctor VS typeof **
 
 
-	```javascript
-
-		function Father(){}
-
-		function ChildA(){}
-		function ChildB(){}
-
-		var father = new Father();
-
-		ChildA.prototype = father;
-		ChildB.prototype = father;
-
-		var childA = new ChildA();
-		var childB = new ChildB();
-
-		//没写下一句的情况
-		console.log(childA instanceof ChildA); //true
-		console.log(childA instanceof ChildB); //true
-		console.log(childB instanceof ChildA); //true
-		console.log(childB instanceof ChildB); //true
-		console.log(childA instanceof Father); //true
-		console.log(childA instanceof Father); //true
-
-		console.log( childA.constructor === ChildA); //false
-		console.log( childA.constructor === ChildB); //false
-		console.log( childA.constructor === Father); //true
-		console.log( childA.constructor === Object); //false
+```javascript
 
 
-		//写了下一句
-		console.log(childA instanceof ChildA); //true
-		console.log(childA instanceof ChildB); //true
-		console.log(childB instanceof ChildA); //true
-		console.log(childB instanceof ChildB); //true
-		console.log(childA instanceof Father); //true
-		console.log(childA instanceof Father); //true
+	function Father(){}
 
-		console.log( childA.constructor === ChildA); //true
-		console.log( childA.constructor === ChildB); //false
-		console.log( childA.constructor === Father); //false
-		console.log( childA.constructor === Object); //false
+	function ChildA(){}
+	function ChildB(){}
 
-	```	
+	var father = new Father();
+
+	ChildA.prototype = father;
+	ChildB.prototype = father;
+
+	var childA = new ChildA();
+	var childB = new ChildB();
+
+	//没写下一句的情况
+	console.log(childA instanceof ChildA); //true
+	console.log(childA instanceof ChildB); //true
+	console.log(childB instanceof ChildA); //true
+	console.log(childB instanceof ChildB); //true
+	console.log(childA instanceof Father); //true
+	console.log(childA instanceof Father); //true
+
+	console.log( childA.constructor === ChildA); //false
+	console.log( childA.constructor === ChildB); //false
+	console.log( childA.constructor === Father); //true
+	console.log( childA.constructor === Object); //false
+
+
+	//写了下一句
+	console.log(childA instanceof ChildA); //true
+	console.log(childA instanceof ChildB); //true
+	console.log(childB instanceof ChildA); //true
+	console.log(childB instanceof ChildB); //true
+	console.log(childA instanceof Father); //true
+	console.log(childA instanceof Father); //true
+
+	console.log( childA.constructor === ChildA); //true
+	console.log( childA.constructor === ChildB); //false
+	console.log( childA.constructor === Father); //false
+	console.log( childA.constructor === Object); //false
+	
+
+```	
 
 
 	使用instanceof判断obj是否为Obj的实例时，并不是判断obj继承自Obj，而是判断obj是否继承自Obj.prototype。
@@ -118,21 +120,21 @@
 -  直接继承prototype
 
 	
-```javascript
+	```javascript
 
-	Cat.prototype = Animal.prototype;
-　　　　Cat.prototype.constructor = Cat;
+		Cat.prototype = Animal.prototype;
+	　　　　Cat.prototype.constructor = Cat;
 
-```
+	```
 
-上述代码有一个问题，就是Cat.prototype.constructor 指向Cat后，Animal.prototype.constructor 也改掉了。
+	上述代码有一个问题，就是Cat.prototype.constructor 指向Cat后，Animal.prototype.constructor 也改掉了。
 
 
-```javascript
+	```javascript
 
-	alert(Animal.prototype.constructor); // Cat
+		alert(Animal.prototype.constructor); // Cat
 
-```
+	```
 
 -  利用空对象作为中介
 
