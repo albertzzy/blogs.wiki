@@ -178,6 +178,7 @@
 
 ##  非构造函数的继承
 
+
 	```javascript
 
 		var Chinese = {
@@ -189,6 +190,7 @@
 		};
 	
 	```
+	
 
 - object()方法
 	
