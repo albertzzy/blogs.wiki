@@ -118,23 +118,21 @@
 -  直接继承prototype
 
 	
-	```javascript
+```javascript
 
-		Cat.prototype = Animal.prototype;
+	Cat.prototype = Animal.prototype;
 　　　　Cat.prototype.constructor = Cat;
 
-	```
+```
+
+上述代码有一个问题，就是Cat.prototype.constructor 指向Cat后，Animal.prototype.constructor 也改掉了。
 
 
-	上述代码有一个问题，就是Cat.prototype.constructor 指向Cat后，
-	Animal.prototype.constructor 也改掉了。
+```javascript
 
+	alert(Animal.prototype.constructor); // Cat
 
-	```javascript
-
-		alert(Animal.prototype.constructor); // Cat
-
-	```
+```
 
 -  利用空对象作为中介
 
@@ -179,18 +177,18 @@
 ##  非构造函数的继承
 
 
-	```javascript
+```javascript
 
-		var Chinese = {
-	　　　　nation:'中国'
-	　　};
+	var Chinese = {
+　　　　nation:'中国'
+　　};
 
-		var Doctor ={
-		　　career:'医生'
-		};
-	
-	```
-	
+	var Doctor ={
+	　　career:'医生'
+	};
+
+```
+
 
 - object()方法
 	
