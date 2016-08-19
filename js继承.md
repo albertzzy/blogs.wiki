@@ -50,8 +50,7 @@
 	所以下一句是有必要的。然后这边又牵涉到另一个问题
 
 
-	- instanceof VS constuctor VS typeof
-
+	**instanceof VS constuctor VS typeof**
 
 
 	```javascript
@@ -83,7 +82,6 @@
 		console.log( childA.constructor === Object); //false
 
 
-
 		//写了下一句
 		console.log(childA instanceof ChildA); //true
 		console.log(childA instanceof ChildB); //true
@@ -104,8 +102,7 @@
 
 
 
-	-  typeof 的可能值
-
+	**typeof 的可能值:**
 
 		-  undefined   如果变量是 Undefined 类型的
 
