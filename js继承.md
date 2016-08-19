@@ -243,29 +243,29 @@
 
 ## 	__proto__ VS prototype
 
-	每一个对象都有 ``` __proto__  ``` 属性，指向对应构造函数的``` prototype ``` 属性。
+每一个对象都有  ```  __proto__   ```  属性，指向对应构造函数的 ```  prototype  ```  属性。
 
-	ES6 继承本质上还是基于原型的继承，因此存在如下两条继承链条：
-
-
-	-  子类的__proto__属性，表示构造函数的继承，总是指向父类。
-
-	-  子类prototype属性的__proto__属性，表示方法的继承，总是指向父类的prototype属性。
+ES6 继承本质上还是基于原型的继承，因此存在如下两条继承链条：
 
 
-	```javascript
+-  子类的__proto__属性，表示构造函数的继承，总是指向父类。
 
-		class A {
-		}
-
-		class B extends A {
-		}
-
-		B.__proto__ === A // true
-		B.prototype.__proto__ === A.prototype // true
+-  子类prototype属性的__proto__属性，表示方法的继承，总是指向父类的prototype属性。
 
 
-	```
+```javascript
+
+	class A {
+	}
+
+	class B extends A {
+	}
+
+	B.__proto__ === A // true
+	B.prototype.__proto__ === A.prototype // true
+
+
+```
 
 
 
