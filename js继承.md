@@ -255,6 +255,10 @@ ES6 继承本质上还是基于原型的继承，因此存在如下两条继承�
 -  子类prototype属性的__proto__属性，表示方法的继承，总是指向父类的prototype属性。
 
 
+-  只有function才有prototype属性，普通对象没有。
+-  每个对象都有__proto__ 属性
+
+
 ```javascript
 
 	class A {
